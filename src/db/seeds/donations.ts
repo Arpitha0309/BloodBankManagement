@@ -1,0 +1,801 @@
+import connectDB from '@/db/mongodb';
+import { Donation } from '@/db/models';
+
+async function main() {
+    await connectDB();
+    
+    // Note: This seeder requires donors to exist first. Run donors seeder before this.
+    
+    const sampleDonations = [
+        // Sample donations - using email references since MongoDB uses ObjectIds
+        {
+            donorId: null, // Will be populated after getting donor ID
+            donationDate: '2023-03-15',
+            quantityMl: 450,
+            bloodType: 'A+',
+            hemoglobinLevel: '14.2',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-06-01',
+            quantityMl: 450,
+            bloodType: 'A+',
+            hemoglobinLevel: '14.5',
+            bloodPressure: '118/78',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-09-10',
+            quantityMl: 500,
+            bloodType: 'A+',
+            hemoglobinLevel: '14.8',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-12-20',
+            quantityMl: 450,
+            bloodType: 'A+',
+            hemoglobinLevel: '14.3',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-03-05',
+            quantityMl: 450,
+            bloodType: 'A+',
+            hemoglobinLevel: '14.6',
+            bloodPressure: '118/76',
+            status: 'completed',
+            notes: 'Excellent vitals',
+        },
+
+        // Donor 2 - Multiple donations
+        {
+            donorId: null,
+            donationDate: '2023-05-10',
+            quantityMl: 400,
+            bloodType: 'O+',
+            hemoglobinLevel: '13.8',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-08-25',
+            quantityMl: 450,
+            bloodType: 'O+',
+            hemoglobinLevel: '14.1',
+            bloodPressure: '120/78',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-11-30',
+            quantityMl: 450,
+            bloodType: 'O+',
+            hemoglobinLevel: '14.0',
+            bloodPressure: '118/76',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-02-20',
+            quantityMl: 450,
+            bloodType: 'O+',
+            hemoglobinLevel: '13.9',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+
+        // Donor 3 - Multiple donations with one rejected
+        {
+            donorId: null,
+            donationDate: '2023-04-12',
+            quantityMl: 450,
+            bloodType: 'B+',
+            hemoglobinLevel: '15.2',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-07-05',
+            quantityMl: 0,
+            bloodType: 'B+',
+            hemoglobinLevel: '11.8',
+            bloodPressure: '122/82',
+            status: 'rejected',
+            notes: 'Low hemoglobin',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-10-18',
+            quantityMl: 450,
+            bloodType: 'B+',
+            hemoglobinLevel: '14.8',
+            bloodPressure: '118/78',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-01-25',
+            quantityMl: 450,
+            bloodType: 'B+',
+            hemoglobinLevel: '15.1',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+
+        // Donor 5 - Frequent donor
+        {
+            donorId: null,
+            donationDate: '2023-02-20',
+            quantityMl: 450,
+            bloodType: 'AB+',
+            hemoglobinLevel: '14.5',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-05-18',
+            quantityMl: 450,
+            bloodType: 'AB+',
+            hemoglobinLevel: '14.8',
+            bloodPressure: '118/76',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-08-10',
+            quantityMl: 500,
+            bloodType: 'AB+',
+            hemoglobinLevel: '15.0',
+            bloodPressure: '120/78',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-11-05',
+            quantityMl: 450,
+            bloodType: 'AB+',
+            hemoglobinLevel: '14.7',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-02-01',
+            quantityMl: 450,
+            bloodType: 'AB+',
+            hemoglobinLevel: '14.9',
+            bloodPressure: '118/78',
+            status: 'completed',
+            notes: 'Regular donor - excellent record',
+        },
+
+        // Donor 7 - 3 donations
+        {
+            donorId: null,
+            donationDate: '2023-06-15',
+            quantityMl: 400,
+            bloodType: 'O-',
+            hemoglobinLevel: '13.5',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-09-28',
+            quantityMl: 450,
+            bloodType: 'O-',
+            hemoglobinLevel: '13.8',
+            bloodPressure: '118/76',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-01-10',
+            quantityMl: 450,
+            bloodType: 'O-',
+            hemoglobinLevel: '13.6',
+            bloodPressure: '120/78',
+            status: 'completed',
+        },
+
+        // Donor 9 - 2 donations
+        {
+            donorId: null,
+            donationDate: '2023-08-05',
+            quantityMl: 450,
+            bloodType: 'A-',
+            hemoglobinLevel: '14.2',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-12-15',
+            quantityMl: 450,
+            bloodType: 'A-',
+            hemoglobinLevel: '14.4',
+            bloodPressure: '118/78',
+            status: 'completed',
+        },
+
+        // Donor 12 - Active donor with 4 donations
+        {
+            donorId: null,
+            donationDate: '2023-04-20',
+            quantityMl: 400,
+            bloodType: 'B-',
+            hemoglobinLevel: '13.9',
+            bloodPressure: '120/80',
+            status: 'completed',
+            notes: 'First time donor',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-07-15',
+            quantityMl: 450,
+            bloodType: 'B-',
+            hemoglobinLevel: '14.1',
+            bloodPressure: '118/76',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-10-22',
+            quantityMl: 450,
+            bloodType: 'B-',
+            hemoglobinLevel: '14.3',
+            bloodPressure: '120/78',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-02-10',
+            quantityMl: 450,
+            bloodType: 'B-',
+            hemoglobinLevel: '14.0',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+
+        // Donor 15 - 3 donations
+        {
+            donorId: null,
+            donationDate: '2023-05-25',
+            quantityMl: 450,
+            bloodType: 'A+',
+            hemoglobinLevel: '15.5',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-09-08',
+            quantityMl: 450,
+            bloodType: 'A+',
+            hemoglobinLevel: '15.2',
+            bloodPressure: '118/78',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-01-05',
+            quantityMl: 450,
+            bloodType: 'A+',
+            hemoglobinLevel: '15.4',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+
+        // Donor 18 - 2 donations with one rejected
+        {
+            donorId: null,
+            donationDate: '2023-07-28',
+            quantityMl: 450,
+            bloodType: 'O+',
+            hemoglobinLevel: '14.0',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-11-20',
+            quantityMl: 0,
+            bloodType: 'O+',
+            hemoglobinLevel: '14.2',
+            bloodPressure: '145/95',
+            status: 'rejected',
+            notes: 'High blood pressure',
+        },
+
+        // Donor 21 - Single donation
+        {
+            donorId: null,
+            donationDate: '2024-01-15',
+            quantityMl: 400,
+            bloodType: 'AB-',
+            hemoglobinLevel: '13.7',
+            bloodPressure: '120/80',
+            status: 'completed',
+            notes: 'First time donor',
+        },
+
+        // Donor 23 - 2 donations
+        {
+            donorId: null,
+            donationDate: '2023-06-20',
+            quantityMl: 450,
+            bloodType: 'A+',
+            hemoglobinLevel: '14.8',
+            bloodPressure: '118/76',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-10-30',
+            quantityMl: 450,
+            bloodType: 'A+',
+            hemoglobinLevel: '14.6',
+            bloodPressure: '120/78',
+            status: 'completed',
+        },
+
+        // Donor 26 - Active with 4 donations
+        {
+            donorId: null,
+            donationDate: '2023-03-10',
+            quantityMl: 450,
+            bloodType: 'O+',
+            hemoglobinLevel: '15.1',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-06-05',
+            quantityMl: 450,
+            bloodType: 'O+',
+            hemoglobinLevel: '14.9',
+            bloodPressure: '118/76',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-09-12',
+            quantityMl: 500,
+            bloodType: 'O+',
+            hemoglobinLevel: '15.3',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-01-20',
+            quantityMl: 450,
+            bloodType: 'O+',
+            hemoglobinLevel: '15.0',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+
+        // Donor 29 - Single donation
+        {
+            donorId: null,
+            donationDate: '2023-11-08',
+            quantityMl: 350,
+            bloodType: 'B+',
+            hemoglobinLevel: '13.2',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+
+        // Donor 31 - 3 donations
+        {
+            donorId: null,
+            donationDate: '2023-05-12',
+            quantityMl: 450,
+            bloodType: 'A-',
+            hemoglobinLevel: '14.3',
+            bloodPressure: '118/78',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-08-22',
+            quantityMl: 450,
+            bloodType: 'A-',
+            hemoglobinLevel: '14.5',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-12-28',
+            quantityMl: 450,
+            bloodType: 'A-',
+            hemoglobinLevel: '14.4',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+
+        // Donor 34 - 2 donations
+        {
+            donorId: null,
+            donationDate: '2023-07-10',
+            quantityMl: 400,
+            bloodType: 'AB+',
+            hemoglobinLevel: '13.8',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-11-15',
+            quantityMl: 450,
+            bloodType: 'AB+',
+            hemoglobinLevel: '14.1',
+            bloodPressure: '118/76',
+            status: 'completed',
+        },
+
+        // Donor 37 - Single recent donation
+        {
+            donorId: null,
+            donationDate: '2024-02-15',
+            quantityMl: 400,
+            bloodType: 'O-',
+            hemoglobinLevel: '13.6',
+            bloodPressure: '115/75',
+            status: 'completed',
+            notes: 'First time donor',
+        },
+
+        // Donor 39 - Pending donation
+        {
+            donorId: null,
+            donationDate: '2024-03-10',
+            quantityMl: 450,
+            bloodType: 'B+',
+            hemoglobinLevel: '14.2',
+            bloodPressure: '120/80',
+            status: 'pending',
+            notes: 'Scheduled for processing',
+        },
+
+        // Donor 42 - 4 donations
+        {
+            donorId: null,
+            donationDate: '2023-04-05',
+            quantityMl: 450,
+            bloodType: 'A+',
+            hemoglobinLevel: '15.0',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-07-20',
+            quantityMl: 450,
+            bloodType: 'A+',
+            hemoglobinLevel: '14.8',
+            bloodPressure: '118/78',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-10-15',
+            quantityMl: 500,
+            bloodType: 'A+',
+            hemoglobinLevel: '15.2',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-02-05',
+            quantityMl: 450,
+            bloodType: 'A+',
+            hemoglobinLevel: '14.9',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+
+        // Donor 44 - Single donation
+        {
+            donorId: null,
+            donationDate: '2023-12-05',
+            quantityMl: 400,
+            bloodType: 'O+',
+            hemoglobinLevel: '13.9',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+
+        // Donor 46 - 2 donations
+        {
+            donorId: null,
+            donationDate: '2023-08-18',
+            quantityMl: 450,
+            bloodType: 'B-',
+            hemoglobinLevel: '14.1',
+            bloodPressure: '118/76',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-01-12',
+            quantityMl: 450,
+            bloodType: 'B-',
+            hemoglobinLevel: '14.3',
+            bloodPressure: '120/78',
+            status: 'completed',
+        },
+
+        // Donor 48 - 3 donations with one pending
+        {
+            donorId: null,
+            donationDate: '2023-06-08',
+            quantityMl: 450,
+            bloodType: 'AB-',
+            hemoglobinLevel: '13.7',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-10-05',
+            quantityMl: 450,
+            bloodType: 'AB-',
+            hemoglobinLevel: '13.9',
+            bloodPressure: '118/78',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-03-08',
+            quantityMl: 450,
+            bloodType: 'AB-',
+            hemoglobinLevel: '13.8',
+            bloodPressure: '120/80',
+            status: 'pending',
+            notes: 'Blood sample under testing',
+        },
+
+        // Donor 50 - Single donation
+        {
+            donorId: null,
+            donationDate: '2024-02-28',
+            quantityMl: 350,
+            bloodType: 'A-',
+            hemoglobinLevel: '13.5',
+            bloodPressure: '120/80',
+            status: 'completed',
+            notes: 'First time donor',
+        },
+
+        // Additional donors with single donations
+        {
+            donorId: null,
+            donationDate: '2023-09-15',
+            quantityMl: 400,
+            bloodType: 'O+',
+            hemoglobinLevel: '14.0',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-10-22',
+            quantityMl: 450,
+            bloodType: 'A+',
+            hemoglobinLevel: '14.5',
+            bloodPressure: '118/76',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-11-18',
+            quantityMl: 400,
+            bloodType: 'B+',
+            hemoglobinLevel: '13.8',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-12-12',
+            quantityMl: 450,
+            bloodType: 'AB+',
+            hemoglobinLevel: '14.2',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-01-08',
+            quantityMl: 400,
+            bloodType: 'O-',
+            hemoglobinLevel: '13.6',
+            bloodPressure: '118/78',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-02-12',
+            quantityMl: 450,
+            bloodType: 'A-',
+            hemoglobinLevel: '14.1',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-03-01',
+            quantityMl: 400,
+            bloodType: 'B-',
+            hemoglobinLevel: '13.9',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+
+        // Donors with 2 donations
+        {
+            donorId: null,
+            donationDate: '2023-07-05',
+            quantityMl: 450,
+            bloodType: 'O+',
+            hemoglobinLevel: '14.3',
+            bloodPressure: '118/76',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2023-11-22',
+            quantityMl: 450,
+            bloodType: 'O+',
+            hemoglobinLevel: '14.5',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+
+        {
+            donorId: null,
+            donationDate: '2023-08-12',
+            quantityMl: 400,
+            bloodType: 'A+',
+            hemoglobinLevel: '13.8',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-01-18',
+            quantityMl: 450,
+            bloodType: 'A+',
+            hemoglobinLevel: '14.0',
+            bloodPressure: '118/78',
+            status: 'completed',
+        },
+
+        {
+            donorId: null,
+            donationDate: '2023-09-20',
+            quantityMl: 450,
+            bloodType: 'B+',
+            hemoglobinLevel: '14.6',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-02-08',
+            quantityMl: 450,
+            bloodType: 'B+',
+            hemoglobinLevel: '14.4',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+
+        {
+            donorId: null,
+            donationDate: '2023-10-10',
+            quantityMl: 400,
+            bloodType: 'AB+',
+            hemoglobinLevel: '13.7',
+            bloodPressure: '118/76',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-01-28',
+            quantityMl: 450,
+            bloodType: 'AB+',
+            hemoglobinLevel: '13.9',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+
+        // More diverse single donations
+        {
+            donorId: null,
+            donationDate: '2023-12-20',
+            quantityMl: 350,
+            bloodType: 'O-',
+            hemoglobinLevel: '13.4',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-02-22',
+            quantityMl: 400,
+            bloodType: 'A-',
+            hemoglobinLevel: '13.6',
+            bloodPressure: '120/80',
+            status: 'completed',
+            notes: 'First time donor',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-03-05',
+            quantityMl: 450,
+            bloodType: 'B-',
+            hemoglobinLevel: '14.0',
+            bloodPressure: '118/78',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-01-22',
+            quantityMl: 400,
+            bloodType: 'AB-',
+            hemoglobinLevel: '13.5',
+            bloodPressure: '115/75',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-02-18',
+            quantityMl: 450,
+            bloodType: 'O+',
+            hemoglobinLevel: '14.2',
+            bloodPressure: '120/80',
+            status: 'completed',
+        },
+        {
+            donorId: null,
+            donationDate: '2024-03-12',
+            quantityMl: 400,
+            bloodType: 'A+',
+            hemoglobinLevel: '13.8',
+            bloodPressure: '118/76',
+            status: 'completed',
+        },
+    ];
+
+    console.log('⚠️  Donations seeder requires manual donor ID mapping.');
+    console.log('Please use the API to create donations with proper donor references.');
+    console.log('Example: POST /api/donations with donorId from /api/donors');
+    
+    // Clear existing data
+    await Donation.deleteMany({});
+    
+    console.log('✅ Donations collection cleared. Add donations via API.');
+}
+
+main()
+    .then(() => process.exit(0))
+    .catch((error) => {
+        console.error('❌ Seeder failed:', error);
+        process.exit(1);
+    });
